@@ -2,67 +2,134 @@
 # AI-Powered Personalized Learning Portal
 
 ## Project Overview
+
 The AI-Powered Personalized Learning Portal is a web-based platform designed to provide students with a personalized learning experience using Artificial Intelligence.
 
-## Objectives
+## Project Objectives
+
 - Provide personalized learning recommendations.
 - Help students understand difficult topics using AI.
 - Track student learning progress.
 - Provide quizzes and assessments.
 
-## Key Features
-1. User Authentication
-2. Student Dashboard
-3. Course Management
-4. Lesson Management
-5. Quiz and Assessment
-6. AI Tutor
-7. Personalized Recommendations
-8. Progress Tracking
-9. Notes and Bookmarks
-
 ## Technology Stack
+
+### Currently Used
 - Frontend: React.js
+- Frontend Tool: Vite
+- Styling: Tailwind CSS
 - Backend: Node.js and Express.js
-- Database: MongoDB
-- AI Integration: Gemini API
-- Code Editor: Visual Studio Code
+- Database: MongoDB Atlas
+- ODM: Mongoose
+- Authentication: bcryptjs
 - Version Control: Git and GitHub
+- Code Editor: Visual Studio Code
+
+### Planned Technology
+- AI Integration: Gemini API
+
+## Implemented Features
+
+1. User Registration
+2. User Login
+3. Password Hashing
+4. MongoDB User Data Storage
+5. Student Dashboard
+6. Dashboard Navigation
+7. Logout Functionality
+
+## Planned Features
+
+1. Course Management
+2. Lesson Management
+3. Quiz and Assessment
+4. AI Tutor
+5. Personalized Recommendations
+6. Learning Progress Tracking
+7. Notes and Bookmarks
 
 ## Project Structure
 
 ```text
 AI-Personalized-Learning-Portal/
 ├── frontend/
-│   └── src/
+│   ├── src/
+│   │   ├── pages/
+│   │   └── services/
+│   ├── index.html
+│   └── package.json
 ├── backend/
-│   └── src/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   └── services/
+│   └── server.js
 ├── docs/
-├── tests/
 ├── README.md
 └── .gitignore
 ```
 
-## Documentation
-- Project Modules: docs/module-identification.md
-- System Architecture: docs/architecture.md
+## Running the Project
+
+### 1. Backend Setup
+
+Open a terminal and run:
+
+```bash
+cd backend
+node server.js
+```
+
+Backend runs on:
+
+`http://localhost:5000`
+
+### 2. Frontend Setup
+
+Open another terminal and run:
+
+```bash
+cd frontend
+npx vite --host 0.0.0.0
+```
+
+Frontend runs at:
+
+`http://localhost:5173`
 
 ## Project Status
-Project structure, module identification, architecture, and requirements analysis documentation completed.
+
+### Completed
+- Project structure setup
+- Requirements analysis
+- Backend authentication API
+- MongoDB Atlas integration
+- React frontend setup
+- Login and Registration pages
+- Student Dashboard
+- Basic navigation and logout
+
+### In Progress
+- UI improvements
+- Persistent login sessions
+- Dashboard feature development
+
+### Upcoming Work
+- Course Management
+- AI Tutor integration
+- Quiz and Assessment
+- Learning Progress Tracking
+- Personalized Recommendations
+
+## Documentation
+
+- Project Modules: `docs/module-identification.md`
+- System Architecture: `docs/architecture.md`
+- Requirements Analysis: Available in the docs folder.
 
 ## Conclusion
-This project aims to make learning more personalized, interactive, and accessible for students.
 
-## Requirements Analysis
-
-The project requirements have been documented, including:
-
-- Functional and non-functional requirements
-- User requirements
-- Feature and module breakdown
-- Module dependencies
-- Feature prioritization
-- Development task list
-- Proposed implementation order
-
-Detailed documentation: [Requirements Analysis](docs/requirements-analysis.md)
+This project aims to make learning more personalized, interactive, and accessible for students. The current implementation establishes the authentication system and initial student dashboard. Further modules will be developed in upcoming stages.
