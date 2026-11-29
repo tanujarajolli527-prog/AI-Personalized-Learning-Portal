@@ -1,5 +1,6 @@
 
 const Course = require("../models/Course");
+const mongoose = require("mongoose");
 
 // Get all courses
 const getCourses = async (req, res) => {
@@ -54,7 +55,95 @@ const createCourse = async (req, res) => {
   }
 };
 
+// Update a course
+const updateCourse = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid course ID"
+      });
+    }
+
+    const allowedFields = [
+      "title",
+      "description",
+      "category",
+      "level",
+      "duration"
+    ];
+
+    const updates = {};
+
+    allowedFields.forEach((field) => {
+      if (req.body[field] !== undefined) {
+        updates[field] = req.body[field];
+      }
+    });
+
+    const course = await Course.findByIdAndUpdate(id, updates, {
+      new: true,
+      runValidators: true
+    });
+
+    if (!course) {
+      return res.status(404).json({
+        success: false,
+        message: "Course not found"
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Course updated successfully",
+      course
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to update course"
+    });
+  }
+};
+
+// Delete a course
+const deleteCourse = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid course ID"
+      });
+    }
+
+    const course = await Course.findByIdAndDelete(id);
+
+    if (!course) {
+      return res.status(404).json({
+        success: false,
+        message: "Course not found"
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Course deleted successfully"
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to delete course"
+    });
+  }
+};
+
 module.exports = {
   getCourses,
-  createCourse
+  createCourse,
+  updateCourse,
+  deleteCourse
 };
