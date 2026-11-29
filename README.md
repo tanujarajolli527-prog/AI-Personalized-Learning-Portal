@@ -133,3 +133,32 @@ Frontend runs at:
 ## Conclusion
 
 This project aims to make learning more personalized, interactive, and accessible for students. The current implementation establishes the authentication system and initial student dashboard. Further modules will be developed in upcoming stages.
+
+
+## Course Listing and Enrollment System
+
+### Implemented Features
+
+- Created Course MongoDB Model.
+- Implemented Course Controller and Routes.
+- Integrated Course APIs with the backend.
+- Added three sample courses to MongoDB.
+- Displayed available courses on the Dashboard.
+- Created Enrollment Model and Enrollment API.
+- Allowed students to enroll in multiple courses.
+- Prevented duplicate enrollment in the same course.
+
+### Testing
+
+- Verified course listing from MongoDB.
+- Tested successful course enrollment.
+- Tested duplicate enrollment prevention.
+- Tested enrollment using different student accounts.
+
+### Technologies Used
+
+- React.js
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose

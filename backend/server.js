@@ -4,7 +4,8 @@ require("dotenv").config();
 
 const connectDB = require("./src/config/db");
 const authRoutes = require("./src/routes/authRoutes");
-
+const courseRoutes = require("./src/routes/courseRoutes");
+const enrollmentRoutes = require("./src/routes/enrollmentRoutes");
 const app = express();
 
 app.use(cors());
@@ -15,6 +16,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/courses", courseRoutes);
+app.use("/api/enrollments", enrollmentRoutes);
 
 const PORT = process.env.PORT || 5000;
 
