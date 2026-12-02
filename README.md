@@ -162,3 +162,36 @@ This project aims to make learning more personalized, interactive, and accessibl
 - Express.js
 - MongoDB
 - Mongoose
+
+## Database Design and CRUD Operations
+
+### Database Models
+- User: Stores student details and authentication information.
+- Course: Stores course title, description, category, level and duration.
+- Enrollment: Stores student-course enrollment relationships.
+
+### Database Integration
+- MongoDB Atlas integrated using Mongoose.
+- Database connection configured using environment variables.
+- Schema validation and timestamps implemented.
+
+### Course CRUD Operations
+- Create: Add new courses.
+- Read: Fetch all available courses.
+- Update: Modify existing course details.
+- Delete: Remove courses from the database.
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/courses | Fetch all courses |
+| POST | /api/courses | Create a course |
+| PUT | /api/courses/:id | Update a course |
+| DELETE | /api/courses/:id | Delete a course |
+
+### Testing
+- GET API tested successfully.
+- POST API tested successfully.
+- PUT API tested successfully.
+- DELETE API tested successfully.
